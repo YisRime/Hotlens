@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>HotLens 收录</title>
+    <style>
+      body { width: 340px; margin: 0; padding: 12px; font: 13px/1.5 system-ui, sans-serif; color: #141414; }
+      h3 { margin: 0 0 4px; font-size: 14px; }
+      label { display: block; margin-top: 8px; font-size: 12px; color: #555; }
+      input, select { width: 100%; box-sizing: border-box; padding: 4px 6px; font: inherit; }
+      button { margin-top: 8px; width: 100%; padding: 6px; font: inherit; cursor: pointer; }
+      .row { display: flex; gap: 6px; }
+      .row button { margin-top: 8px; }
+      #page { margin-top: 6px; font-size: 12px; color: #444; word-break: break-all; }
+      #out { margin-top: 10px; padding: 6px; background: #f4f4f4; border-radius: 4px; font-family: ui-monospace, monospace; font-size: 12px; white-space: pre-wrap; word-break: break-all; }
+      .hint { margin-top: 6px; font-size: 11px; color: #777; }
+      ul { list-style: none; padding: 0; margin: 8px 0 0; }
+      li { display: flex; gap: 6px; align-items: baseline; border-top: 1px solid #eee; padding: 4px 0; }
+      li a { flex: 1; color: #1a4fd6; text-decoration: none; word-break: break-all; }
+      li button { width: auto; margin: 0; padding: 0 4px; border: 0; background: none; color: #999; }
+    </style>
+  </head>
+  <body>
+    <h3>HotLens 收录</h3>
+    <div id="page">读取当前页面…</div>
+    <label>站点地址<input id="site" placeholder="http://127.0.0.1:3000" /></label>
+    <button id="check">在 HotLens 搜索本页标题</button>
+    <button id="save">收藏此页（只存本机）</button>
+
+    <label>关键词<input id="term" placeholder="页面关键词" /></label>
+    <div class="row">
+      <label style="flex:1">动作<select id="kind">
+        <option value="mute">mute（降权/屏蔽）</option>
+        <option value="boost">boost（加权）</option>
+      </select></label>
+      <label style="flex:1">权重<input id="weight" type="number" value="1" min="0.1" step="0.1" /></label>
+    </div>
+    <button id="make">生成命令</button>
+    <div id="out" hidden></div>
+    <button id="copy" hidden>复制</button>
+    <p class="hint">站点是静态导出，插件不直接写库；搜索会在站内完成，命令复制到项目根目录执行。</p>
+
+    <h3 style="margin-top:12px">本机收藏</h3>
+    <ul id="bookmarks"></ul>
+    <p class="hint" id="empty">还没有收藏。收藏只存在这台浏览器，不同步站点。</p>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

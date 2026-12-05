@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "HotLens 收录",
+  "version": "0.2.0",
+  "description": "把当前页标题接到 HotLens 站内搜索，并生成本机收藏与可粘贴的 filter 命令。",
+  "action": {
+    "default_title": "HotLens 收录",
+    "default_popup": "popup.html"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "clipboardWrite",
+    "storage"
+  ]
+}

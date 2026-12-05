@@ -1,0 +1,30 @@
+{
+  "name": "@hotlens/database",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "HotLens storage layer built on Drizzle ORM, SQLite, and FTS5, including schema migrations and seed data.",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "db:push": "tsx src/cli.ts push",
+    "seed": "tsx src/cli.ts seed"
+  },
+  "dependencies": {
+    "@hotlens/util": "workspace:*",
+    "better-sqlite3": "^13.2.0",
+    "drizzle-orm": "^0.45.4"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^24.19.2",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3"
+  },
+  "license": "AGPL-3.0-only"
+}

@@ -1,0 +1,31 @@
+{
+  "name": "@hotlens/command",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "HotLens command-line interface for crawling, serving, digest generation, static builds, and diagnostics.",
+  "exports": {
+    ".": {
+      "types": "./src/runner.ts",
+      "default": "./src/runner.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "start": "tsx src/cli.ts"
+  },
+  "dependencies": {
+    "@hotlens/core": "workspace:*",
+    "@hotlens/database": "workspace:*",
+    "@hotlens/util": "workspace:*",
+    "@hotlens/source": "workspace:*",
+    "better-sqlite3": "13.2.0",
+    "yaml": "^2.8.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.2",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3"
+  },
+  "license": "AGPL-3.0-only"
+}

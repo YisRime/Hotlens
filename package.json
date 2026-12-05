@@ -1,0 +1,31 @@
+{
+  "name": "hotlens",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Self-hosted news and trending-topic aggregator with multi-source ingestion, event-level deduplication, personalized ranking, dashboards, digests, and RSS feeds.",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "packageManager": "pnpm@12.15.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @hotlens/web dev",
+    "build": "pnpm -r --if-present build",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "hotlens": "pnpm --filter @hotlens/command start",
+    "db:push": "pnpm --filter @hotlens/database db:push",
+    "seed": "pnpm --filter @hotlens/database seed"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.19.2",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.15.0",
+    "globals": "^17.14.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.73.0"
+  }
+}

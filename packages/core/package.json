@@ -1,0 +1,24 @@
+{
+  "name": "@hotlens/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "HotLens domain logic: normalization, deduplication, ranking, digest, search, and other pure functions.",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@hotlens/util": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.2",
+    "typescript": "^5.9.3"
+  },
+  "license": "AGPL-3.0-only"
+}
